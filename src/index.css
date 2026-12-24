@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+
+  --color-canvas: #F5F8F6;
+  --color-surface: #FFFFFF;
+  --color-sage-tint: #ECF3EF;
+  --color-sage-border: #D5E2DC;
+  --color-emerald-deep: #0F6B50;
+  --color-emerald-hover: #0B533E;
+  --color-emerald-soft: #DCF0E8;
+  --color-gold: #C4841D;
+  --color-gold-bright: #F2B84B;
+  --color-gold-soft: #FCF3DC;
+  --color-ink: #152A23;
+  --color-ink-muted: #4A635B;
+  --color-coral: #B9414C;
+  --color-coral-soft: #FCEEEF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+    line-height: 1.95;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D flip card helpers */
+.flip-perspective {
+  perspective: 1100px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Gentle sparkle keyframes */
+@keyframes sparkle-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes pop-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes gentle-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.animate-sparkle {
+  animation: sparkle-float 2.8s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: pop-bounce 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-shake {
+  animation: gentle-shake 320ms ease-in-out;
+}
+
+/* Subtle Islamic geometric corner pattern background */
+.geo-wash {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(242, 184, 75, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(15, 107, 80, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(15, 107, 80, 0.05) 0%, transparent 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sparkle,
+  .animate-pop,
+  .animate-shake {
+    animation: none !important;
+  }
+  .flip-inner {
+    transition: none !important;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .certificate-print-area {
+    box-shadow: none !important;
+    border-color: #C4841D !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid;
+  }
+}
